@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>百松的奇幻旋律：向因材網 e度 請教的提問魔法站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style tokens) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Supporting soft surface tints derived from Sticker accents */
+      --primary-soft-fill: #fde6f3;
+      --secondary-soft-fill: #efe7f9;
+      --sky-soft-fill: #e2f5fc;
+      --tangerine-soft-fill: #fff0db;
+      --tangerine-ink: #8a4200;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts (Noto Sans TC first for Traditional Chinese) */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Sticker effects */
+      --shadow-pink: 0 6px 20px rgb(224 64 160 / 0.16);
+      --shadow-pink-deep: 0 12px 30px rgb(224 64 160 / 0.28);
+      --shadow-grape: 0 6px 20px rgb(124 82 170 / 0.16);
+      --shadow-grape-deep: 0 12px 30px rgb(124 82 170 / 0.28);
+      --shadow-sky: 0 6px 20px rgb(0 150 204 / 0.16);
+      --shadow-sky-deep: 0 12px 30px rgb(0 150 204 / 0.28);
+      --shadow-tangerine: 0 6px 20px rgb(217 106 0 / 0.16);
+      --shadow-positive: 0 8px 24px rgb(20 122 82 / 0.22);
+      --focus-ring-glow: 0 0 0 4px rgb(194 32 127 / 0.16);
+      --pop-scale: scale(1.025);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Shared semantic tokens */
+      --positive: #147a52;
+      --positive-container: #d9f5e6;
+      --on-positive-container: #0f4d33;
+      --warning: #b85600;
+      --focus: #c2207f;
+
+      /* Type scale (Focused Tool tuned for Grade 4 readability) */
+      --display-size: clamp(1.85rem, 1.35rem + 2vw, 2.75rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero panel */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--primary-soft-fill);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-md);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-lead {
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+    }
+
+    /* Progress strip in hero */
+    .progress-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .progress-label {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-stats {
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .progress-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .hero-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--sky-soft-fill);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .hero-art svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+    }
+
+    /* Pills & Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      font-size: var(--label-size);
+    }
+    .btn-quiet:hover {
+      background: var(--primary-soft-fill);
+    }
+
+    /* Three Rules Section */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-sub {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .rule-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .rule-card:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .rule-card:nth-child(3) { box-shadow: var(--shadow-grape); }
+
+    .rule-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .rule-badge.is-pink {
+      background: var(--primary-soft-fill);
+      color: var(--primary);
+    }
+    .rule-badge.is-sky {
+      background: var(--sky-soft-fill);
+      color: var(--on-surface);
+    }
+    .rule-badge.is-grape {
+      background: var(--secondary-soft-fill);
+      color: var(--secondary);
+    }
+    .rule-heading {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .rule-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Stage Filter Nav */
+    .filter-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .filter-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .filter-pill:hover { transform: var(--pop-scale); }
+    .filter-pill:active { transform: scale(0.97); }
+    .filter-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .filter-pill .done-dot {
+      display: none;
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--positive);
+    }
+    .filter-pill.is-done .done-dot { display: inline-block; }
+    .filter-pill.is-active.is-done .done-dot { background: var(--on-primary); }
+
+    /* Stage Blocks */
+    .stages-stack {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .stage-block {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .stage-block:nth-of-type(3n+2) { box-shadow: var(--shadow-sky); }
+    .stage-block:nth-of-type(3n+3) { box-shadow: var(--shadow-grape); }
+    .stage-block.is-hidden { display: none; }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .stage-header-main {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 65ch;
+    }
+    .stage-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stage-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .stage-tag.is-grape {
+      background: var(--secondary-soft-fill);
+      color: var(--secondary);
+    }
+    .stage-tag.is-sky {
+      background: var(--sky-soft-fill);
+      color: var(--on-surface);
+    }
+    .stage-tag.is-tangerine {
+      background: var(--tangerine-soft-fill);
+      color: var(--tangerine-ink);
+    }
+
+    .lesson-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .stage-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+    .stage-task {
+      margin: 0;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    .stage-done-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .stage-done-btn:hover { transform: var(--pop-scale); }
+    .stage-done-btn.is-done {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+
+    /* 4-stanza roadmap strip inside Stage 0 */
+    .roadmap-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .roadmap-step {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .roadmap-num {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .roadmap-name {
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .roadmap-note {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Prompt Cards Grid */
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .prompt-card-wrap { container-type: inline-size; }
+
+    .prompt-card {
+      width: 100%;
+      height: 100%;
+      text-align: left;
+      background: var(--surface-container);
+      border: 2px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .prompt-card-wrap:nth-child(3n+2) .prompt-card { box-shadow: var(--shadow-sky); }
+    .prompt-card-wrap:nth-child(3n+3) .prompt-card { box-shadow: var(--shadow-grape); }
+
+    .prompt-card:hover {
+      transform: var(--lift);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .prompt-card-wrap:nth-child(3n+2) .prompt-card:hover { box-shadow: var(--shadow-sky-deep); }
+    .prompt-card-wrap:nth-child(3n+3) .prompt-card:hover { box-shadow: var(--shadow-grape-deep); }
+    .prompt-card:active { transform: scale(0.98); }
+
+    .prompt-card.is-copied {
+      background: var(--positive-container);
+      box-shadow: var(--shadow-positive);
+    }
+
+    .prompt-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .prompt-purpose {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container-low);
+      color: var(--secondary);
+    }
+    .prompt-card.is-copied .prompt-purpose {
+      background: var(--surface-container-low);
+      color: var(--on-positive-container);
+    }
+
+    .prompt-text {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1.72;
+      color: var(--on-surface);
+    }
+
+    .prompt-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+    .copy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .prompt-card.is-copied .copy-pill {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .copied-count-note {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Observation Spell Builder */
+    .builder-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .builder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .builder-controls {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .pill-input, .pill-select {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-select { padding-right: calc(var(--space-xl) + var(--space-xs)); }
+    .pill-input:focus, .pill-select:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: var(--focus-ring-glow);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .obs-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .obs-chip:hover {
+      transform: var(--pop-scale);
+      background: var(--primary-soft-fill);
+    }
+    .obs-chip.is-selected {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Reference Sample Poem Collapsible */
+    .sample-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg) var(--space-xl);
+    }
+    .sample-toggle {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      min-height: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+    }
+    .sample-body {
+      display: none;
+      padding-top: var(--space-lg);
+      gap: var(--space-lg);
+    }
+    .sample-body.is-open { display: grid; }
+    .sample-stanzas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .sample-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .sample-stanza-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--secondary);
+    }
+    .sample-poem-lines {
+      margin: 0;
+      line-height: 1.8;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Floating Toast */
+    .toast-region {
+      position: fixed;
+      left: 50%;
+      bottom: var(--space-lg);
+      transform: translateX(-50%) translateY(120%);
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform var(--dur-short) var(--ease-bounce), opacity var(--dur-short) var(--ease-out);
+      max-width: min(92vw, 520px);
+    }
+    .toast-region.is-visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    .toast-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--on-surface);
+      color: var(--on-primary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-pink-deep);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .toast-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--positive);
+      color: var(--on-primary);
+      flex-shrink: 0;
+    }
+
+    /* Container & Mobile Responsiveness */
+    @container (max-width: 360px) {
+      .prompt-card { padding: var(--space-md); }
+      .prompt-text { font-size: 1.05rem; }
+    }
+
+    @media (max-width: 860px) {
+      .hero-panel { grid-template-columns: 1fr; }
+      .rules-grid { grid-template-columns: 1fr; }
+      .builder-grid { grid-template-columns: 1fr; }
+      .roadmap-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-panel, .stage-block, .builder-panel, .sample-panel {
+        padding: var(--space-lg);
+      }
+      .roadmap-strip { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Hero Panel -->
+    <header class="hero-panel">
+      <div>
+        <div class="hero-kicker">
+          <i data-lucide="sparkles" width="16" height="16" aria-hidden="true"></i>
+          <span>興仁校園・百松故事屋 × 國語第 10 課〈奇幻旋律〉</span>
+        </div>
+        <h1 class="display">百松的奇幻旋律：<br>向因材網 <em>e度</em> 請教的提問魔法站</h1>
+        <p class="hero-lead">
+          寫小詩卡關了嗎？不用自己硬想！先點選你寫到的段落關卡，再點一下魔法提問卡，就能「一鍵複製咒語」，貼給 e度 幫你找靈感喔！
+        </p>
+
+        <div class="progress-box" aria-label="我的小詩提問進度">
+          <div class="progress-top">
+            <span class="progress-label">
+              <i data-lucide="wand-sparkles" width="18" height="18" aria-hidden="true"></i>
+              <span>我的小詩破關進度</span>
+            </span>
+            <span class="progress-stats" id="progress-stats">已完成 0 / 5 關・複製 0 次咒語</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progress-bar-wrap">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-actions">
+            <span id="progress-hint">小提示：點選任何一張提問卡，就會自動幫你紀錄破關喔！</span>
+            <button type="button" class="btn btn-quiet" id="reset-progress-btn" onclick="handleResetProgress(this)">
+              <i data-lucide="rotate-ccw" width="15" height="15" aria-hidden="true"></i>
+              <span>重新開始紀錄</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 230" fill="none">
+          <!-- Soft sticker backing shapes -->
+          <circle cx="130" cy="118" r="96" fill="#ffffff" />
+          <circle cx="195" cy="52" r="22" fill="#f080c0" opacity="0.45" />
+          <circle cx="52" cy="175" r="18" fill="#7c52aa" opacity="0.22" />
+          <!-- Pine trunk -->
+          <rect x="116" y="138" width="28" height="58" rx="10" fill="#8a4200" />
+          <line x1="125" y1="152" x2="125" y2="178" stroke="#fef7ff" stroke-width="3" stroke-linecap="round" opacity="0.55" />
+          <line x1="135" y1="160" x2="135" y2="184" stroke="#fef7ff" stroke-width="3" stroke-linecap="round" opacity="0.55" />
+          <!-- Pine tree tiers -->
+          <path d="M130 92 L188 152 C192 156 189 162 183 162 L77 162 C71 162 68 156 72 152 Z" fill="#147a52" />
+          <path d="M130 58 L176 112 C180 116 177 122 171 122 L89 122 C83 122 80 116 84 112 Z" fill="#1e9666" />
+          <path d="M130 28 L164 74 C168 79 165 84 159 84 L101 84 C95 84 92 79 96 74 Z" fill="#2cb37c" />
+          <!-- Cute smiling face on pine -->
+          <circle cx="118" cy="108" r="4" fill="#2e1a28" />
+          <circle cx="142" cy="108" r="4" fill="#2e1a28" />
+          <circle cx="110" cy="114" r="5" fill="#f080c0" opacity="0.7" />
+          <circle cx="150" cy="114" r="5" fill="#f080c0" opacity="0.7" />
+          <path d="M123 115 Q130 123 137 115" stroke="#2e1a28" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          <!-- Little pinecone badge -->
+          <ellipse cx="164" cy="146" rx="11" ry="14" transform="rotate(15 164 146)" fill="#d96a00" />
+          <path d="M157 142 L170 144 M156 149 L169 151" stroke="#fff0db" stroke-width="2" stroke-linecap="round" />
+          <!-- Floating music notes & sparkles -->
+          <path d="M62 64 V44 L78 40 V60" stroke="#c2207f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="57" cy="66" r="6" fill="#c2207f" />
+          <circle cx="73" cy="62" r="6" fill="#c2207f" />
+          <path d="M196 92 V74 L210 70 V88" stroke="#7c52aa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="191" cy="94" r="5.5" fill="#7c52aa" />
+          <circle cx="205" cy="90" r="5.5" fill="#7c52aa" />
+          <!-- Star sparkle -->
+          <path d="M74 102 L77 110 L85 113 L77 116 L74 124 L71 116 L63 113 L71 110 Z" fill="#0096cc" />
+          <path d="M192 146 L194 152 L200 154 L194 156 L192 162 L190 156 L184 154 L190 152 Z" fill="#c2207f" />
+        </svg>
+      </div>
+    </header>
+
+    <!-- Three Golden Rules -->
+    <section aria-labelledby="rules-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="rules-heading">
+          <i data-lucide="shield-check" width="24" height="24" aria-hidden="true"></i>
+          <span>出發問 <em>e度</em> 前，先記住「提問三守則」！</span>
+        </h2>
+        <p class="section-sub">聰明問 AI，自己也能寫出獨一無二的小詩</p>
+      </div>
+
+      <div class="rules-grid">
+        <article class="rule-card">
+          <span class="rule-badge is-pink">守則 1・不問整篇</span>
+          <h3 class="rule-heading">只要骨架，不要肉</h3>
+          <p class="rule-desc">
+            不要對 e度 說「請幫我寫一首詩」！要問它「句型或寫作提示」，自己填進想法才好玩。
+          </p>
+        </article>
+
+        <article class="rule-card">
+          <span class="rule-badge is-sky">守則 2・一次一題</span>
+          <h3 class="rule-heading">每次只問一節</h3>
+          <p class="rule-desc">
+            寫到哪一節卡住，就點那一節的提問卡。一步一步慢慢寫，小詩會越來越完整！
+          </p>
+        </article>
+
+        <article class="rule-card">
+          <span class="rule-badge is-grape">守則 3・不忘觀察</span>
+          <h3 class="rule-heading">把真實觀察放進去</h3>
+          <p class="rule-desc">
+            把你在校園親手摸到的樹皮、看到的松針、聞到的松香告訴 e度，詩句就會活起來！
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Stage Jump / Filter Nav -->
+    <nav class="filter-panel" aria-label="切換詩歌段落關卡">
+      <span class="filter-label">選擇你現在寫到的關卡（點一下就能篩選顯示）：</span>
+      <div class="filter-pills" id="stage-filter-pills">
+        <button type="button" class="filter-pill is-active" data-stage="all" onclick="filterStage('all')">
+          <span>全部關卡</span>
+        </button>
+        <button type="button" class="filter-pill" data-stage="stage-0" onclick="filterStage('stage-0')">
+          <span class="done-dot" aria-hidden="true"></span>
+          <span>動筆前總理清</span>
+        </button>
+        <button type="button" class="filter-pill" data-stage="stage-1" onclick="filterStage('stage-1')">
+          <span class="done-dot" aria-hidden="true"></span>
+          <span>第 1 節：節奏出場曲</span>
+        </button>
+        <button type="button" class="filter-pill" data-stage="stage-2" onclick="filterStage('stage-2')">
+          <span class="done-dot" aria-hidden="true"></span>
+          <span>第 2 節：五感變裝秀</span>
+        </button>
+        <button type="button" class="filter-pill" data-stage="stage-3" onclick="filterStage('stage-3')">
+          <span class="done-dot" aria-hidden="true"></span>
+          <span>第 3 節：松樹超能力</span>
+        </button>
+        <button type="button" class="filter-pill" data-stage="stage-4" onclick="filterStage('stage-4')">
+          <span class="done-dot" aria-hidden="true"></span>
+          <span>第 4 節：守護小誓言</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 5 Poem Stages with Tappable Copy Cards -->
+    <section class="stages-stack" aria-label="各段落提問魔法卡" id="stages-container">
+      <!-- Rendered dynamically from structured data so all copy states & counters stay synced -->
+    </section>
+
+    <!-- Custom Five-Senses Observation Spell Builder -->
+    <section class="builder-panel" aria-labelledby="builder-heading">
+      <div class="section-head" style="margin-bottom: 0;">
+        <h2 class="section-title" id="builder-heading">
+          <i data-lucide="leaf" width="24" height="24" aria-hidden="true"></i>
+          <span>加碼魔法：我的 <em>五感觀察</em> 咒語組合機</span>
+        </h2>
+        <p class="section-sub">落實守則 3！把你在百松樹下的真實發現放進去，做出專屬提問</p>
+      </div>
+
+      <div class="builder-grid">
+        <div class="builder-controls">
+          <div class="field-group">
+            <label class="field-label" for="obs-input">1. 我在興仁校園觀察到的松樹特色：</label>
+            <input type="text" id="obs-input" class="pill-input" value="樹皮粗粗黑黑的，松針細細尖尖的" oninput="updateCustomSpell()">
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">點一點快速加入觀察小詞庫：</span>
+            <div class="chip-row" id="obs-chips">
+              <button type="button" class="obs-chip" onclick="pickObsChip(this, `樹皮粗粗黑黑的`)">樹皮粗粗黑黑的</button>
+              <button type="button" class="obs-chip" onclick="pickObsChip(this, `松針細細尖尖的`)">松針細細尖尖的</button>
+              <button type="button" class="obs-chip" onclick="pickObsChip(this, `毬果層層疊疊的`)">毬果層層疊疊的</button>
+              <button type="button" class="obs-chip" onclick="pickObsChip(this, `聞到淡淡的松香味`)">聞到淡淡的松香味</button>
+              <button type="button" class="obs-chip" onclick="pickObsChip(this, `微風吹過沙沙響`)">微風吹過沙沙響</button>
+              <button type="button" class="obs-chip" onclick="pickObsChip(this, `大樹幫我們擋風遮陽`)">幫我們擋風遮陽</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="obs-stanza-select">2. 我想把這個觀察放進哪一節？</label>
+            <select id="obs-stanza-select" class="pill-select" onchange="updateCustomSpell()">
+              <option value="第一節（節奏出場曲）">第一節（節奏出場曲）</option>
+              <option value="第二節（五感變裝秀）" selected>第二節（五感變裝秀）</option>
+              <option value="第三節（松樹超能力）">第三節（松樹超能力）</option>
+              <option value="第四節（守護小誓言）">第四節（守護小誓言）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="prompt-card-wrap">
+          <button type="button" class="prompt-card" id="custom-spell-card" onclick="copyCustomSpell(this)">
+            <div class="prompt-card-top">
+              <span class="prompt-purpose">
+                <i data-lucide="wand-2" width="15" height="15" aria-hidden="true"></i>
+                <span>我的專屬五感咒語（不會直接抄答案）</span>
+              </span>
+            </div>
+            <p class="prompt-text" id="custom-spell-text"></p>
+            <div class="prompt-card-foot">
+              <span class="copy-pill" id="custom-spell-pill">
+                <i data-lucide="copy" width="16" height="16" aria-hidden="true"></i>
+                <span>點一下複製專屬咒語</span>
+              </span>
+              <span class="copied-count-note">已自動加上「只要句型提示」守則</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample Poem Reference (Collapsible) -->
+    <section class="sample-panel" aria-labelledby="sample-heading">
+      <button type="button" class="sample-toggle" id="sample-toggle-btn" aria-expanded="false" onclick="toggleSamplePoem()">
+        <div>
+          <h2 class="section-title" id="sample-heading">
+            <i data-lucide="book-open" width="22" height="22" aria-hidden="true"></i>
+            <span>偷看百松故事屋：〈百松的奇幻旋律〉仿寫範例對照</span>
+          </h2>
+          <p class="section-sub" style="margin-top: var(--space-xs);">看看 4 個小節合起來是什麼樣子（寫作時要換成你自己的觀察喔！）</p>
+        </div>
+        <span class="btn btn-secondary" id="sample-toggle-label">
+          <i data-lucide="chevron-down" width="18" height="18" aria-hidden="true"></i>
+          <span>展開範例</span>
+        </span>
+      </button>
+
+      <div class="sample-body" id="sample-body">
+        <div class="sample-stanzas">
+          <article class="sample-card">
+            <span class="sample-stanza-label">第 1 節・節奏出場曲</span>
+            <p class="sample-poem-lines">
+              春夏秋冬轉轉轉！<br>
+              海風吹來變變變！<br>
+              興仁校園景色美，<br>
+              百松旋律在耳邊……
+            </p>
+          </article>
+          <article class="sample-card">
+            <span class="sample-stanza-label">第 2 節・五感變裝秀</span>
+            <p class="sample-poem-lines">
+              皺皺黑黑身子挺，<br>
+              細細長長針葉青。<br>
+              來到樹下吧！吹吹風！<br>
+              層層疊疊毬果硬，<br>
+              祕密藏在鱗片裡。
+            </p>
+          </article>
+          <article class="sample-card">
+            <span class="sample-stanza-label">第 3 節・松樹超能力</span>
+            <p class="sample-poem-lines">
+              我替你擋住烈日，<br>
+              陪著你讀書奔跑。<br>
+              一起傾聽！松風陣陣來歌唱。<br>
+              說吧！我是興仁的小百松，<br>
+              天天守護你身邊！
+            </p>
+          </article>
+          <article class="sample-card">
+            <span class="sample-stanza-label">第 4 節・守護小誓言</span>
+            <p class="sample-poem-lines">
+              一年四季轉轉轉！<br>
+              歲月時光變變變！<br>
+              百松歌聲傳校園，<br>
+              守護你我每一天。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>興仁校園・百松故事屋寫作引導工具｜結合國語第 10 課〈奇幻旋律〉仿寫架構與因材網 e度 分段提問鷹架</p>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite">
+    <div class="toast-pill">
+      <span class="toast-icon" aria-hidden="true">
+        <i data-lucide="check" width="16" height="16"></i>
+      </span>
+      <span id="toast-message">已複製魔法咒語！快貼給 e度 吧！</span>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const STAGES_DATA = [
+      {
+        id: `stage-0`,
+        badge: `動筆前總理清`,
+        badgeClass: ``,
+        lessonCue: `先搞懂整首詩 4 個小節怎麼分`,
+        title: `【動筆前總理清】搞懂全篇 4 節大骨架`,
+        task: `還沒動筆前，先請 e度 告訴你整首詩 4 個段落各自要寫什麼，就像先看懂藏寶圖再出發！`,
+        showRoadmap: true,
+        prompts: [
+          {
+            id: `p0-1`,
+            purpose: `問 4 節要寫什麼內容`,
+            text: `e度，我想學第10課〈奇幻旋律〉寫一首介紹校園黑松的小詩，請問整首詩分成 4 個小節，每一節分別要寫什麼內容最合適？`
+          },
+          {
+            id: `p0-2`,
+            purpose: `問〈百松的奇幻旋律〉架構`,
+            text: `e度，我想學第 10 課〈奇幻旋律〉的寫法，寫一首題目是〈百松的奇幻旋律〉的小詩。請問整首詩分成 4 個小節，每一節的寫作任務和架構應該怎麼安排？`
+          }
+        ]
+      },
+      {
+        id: `stage-1`,
+        badge: `第 1 節・開頭`,
+        badgeClass: `is-sky`,
+        lessonCue: `課文密碼：「轉轉轉！變變變！」`,
+        title: `【第 1 節：節奏出場曲】用短句律動閃亮登場`,
+        task: `運用有節奏的疊字短句，描寫老松在風中搖曳的樣子，並熱情邀請大家走進百松樹下。`,
+        showRoadmap: false,
+        prompts: [
+          {
+            id: `p1-1`,
+            purpose: `問風中搖曳的疊字詞`,
+            text: `e度，我想學第10課用疊字短句做開頭，請問可以用什麼詞來表現校園老松在風中搖曳的節奏？`
+          },
+          {
+            id: `p1-2`,
+            purpose: `問神秘又歡迎的感覺`,
+            text: `e度，第10課開頭有「轉轉轉、變變變」，如果主角換成校園裡的松樹，開頭第一節要怎麼寫出神秘、歡迎大家的感覺？`
+          },
+          {
+            id: `p1-3`,
+            purpose: `問風吹黑松的節奏短句`,
+            text: `e度，第 10 課開頭有「轉轉轉、變變變」，如果主角換成校園裡的黑松，開頭可以用什麼疊字短句來描寫風吹過松樹的節奏感？`
+          },
+          {
+            id: `p1-4`,
+            purpose: `問熱情邀請大家來的句型`,
+            text: `e度，我想在第一節熱情邀請大家走進百松樹下，請問有什麼合適的呼喚句型？`
+          }
+        ]
+      },
+      {
+        id: `stage-2`,
+        badge: `第 2 節・外觀`,
+        badgeClass: `is-grape`,
+        lessonCue: `課文密碼：「頭硬硬，牙尖尖」`,
+        title: `【第 2 節：五感變裝秀】第一人稱「我」＋疊字描摹`,
+        task: `化身為松樹「我」，把摸到的粗糙樹皮、看到的尖尖松針和層層毬果，用疊字句型寫出來！`,
+        showRoadmap: false,
+        prompts: [
+          {
+            id: `p2-1`,
+            purpose: `問「我」的句子架構`,
+            text: `e度，第10課有「頭硬硬，牙尖尖」，如果我要用第一人稱「我」來形容松樹粗粗的樹皮和尖尖的松針，這一節的句子架構可以怎麼安排？`
+          },
+          {
+            id: `p2-2`,
+            purpose: `請 e度 給 3 個疊字形容詞`,
+            text: `e度，我觀察到松樹的樹皮黑黑粗粗的、毬果一層一層的，請給我 3 個像課文一樣的疊字形容詞，並教我把它們組合成 4 句詩。`
+          },
+          {
+            id: `p2-3`,
+            purpose: `把粗黑樹皮與尖松針寫成 4 句`,
+            text: `e度，第 10 課用「頭硬硬，牙尖尖」來形容外形。我摸到松樹皮很粗黑、看到松針尖尖的，這一節可以用怎樣的疊字句型把它們寫成 4 句詩？`
+          },
+          {
+            id: `p2-4`,
+            purpose: `問形容毬果的疊字詞`,
+            text: `e度，我想在第二節描寫松樹的毬果，請問有哪些像課文一樣的疊字詞可以用來形容毬果？`
+          }
+        ]
+      },
+      {
+        id: `stage-3`,
+        badge: `第 3 節・本領`,
+        badgeClass: `is-tangerine`,
+        lessonCue: `課文密碼：像魔毯與神燈一樣有超能力`,
+        title: `【第 3 節：松樹超能力】擋風遮陽與校園陪伴`,
+        task: `唱出松樹替大家抵擋強風烈日、演奏松風樂曲、陪伴小朋友在操場讀書奔跑的神奇魔法。`,
+        showRoadmap: false,
+        prompts: [
+          {
+            id: `p3-1`,
+            purpose: `問守護者超能力怎麼寫`,
+            text: `e度，第10課的魔毯會飛、神燈會實現願望，我們學校的松樹會替我們擋風遮陽，這一節要怎麼寫出松樹像守護者一樣的超能力？`
+          },
+          {
+            id: `p3-2`,
+            purpose: `問擬人化動作與對話句型`,
+            text: `e度，我想在第三節描寫松樹在校園陪伴我們長大的樣子，請問可以用什麼動作和對話句型，讓松樹聽起來像活生生的人？`
+          },
+          {
+            id: `p3-3`,
+            purpose: `問黑松擋風遮陽的神奇魔法`,
+            text: `e度，第 10 課的魔毯能載人飛上天、神燈能實現願望。我們學校的黑松能替大家擋風遮陽，第三節要怎麼寫出松樹像守護者一樣的超能力？`
+          },
+          {
+            id: `p3-4`,
+            purpose: `問操場邊看跑步、聽歡笑的對稱句型`,
+            text: `e度，我想描寫松樹在操場邊看著我們跑步、聽我們歡笑的樣子，請問可以運用什麼動作詞和對稱句型？`
+          }
+        ]
+      },
+      {
+        id: `stage-4`,
+        badge: `第 4 節・結尾`,
+        badgeClass: ``,
+        lessonCue: `課文密碼：首尾呼應「轉轉轉！變變變！」`,
+        title: `【第 4 節：守護小誓言】首尾呼應與溫暖約定`,
+        task: `再次重複開頭的節奏短句，總結松樹想對全班說的祝福，許下永遠陪伴校園的約定！`,
+        showRoadmap: false,
+        prompts: [
+          {
+            id: `p4-1`,
+            purpose: `問怎麼呼應開頭＋說約定`,
+            text: `e度，第10課最後又出現了一次「轉轉轉、變變變」，我的松樹小詩最後一節該怎麼呼應開頭，並對小朋友說出守護的約定？`
+          },
+          {
+            id: `p4-2`,
+            purpose: `問 2 句短句＋1 句祝福結尾`,
+            text: `e度，請教我最後一節如何用兩句節奏短句，加上一句祝福全班的話來做結尾？`
+          },
+          {
+            id: `p4-3`,
+            purpose: `問相伴長大的結尾呼應`,
+            text: `e度，第 10 課結尾又重複了一次「轉轉轉、變變變」，我的〈百松的奇幻旋律〉最後一節該怎麼呼應開頭，並說出我和小朋友相伴長大的約定？`
+          },
+          {
+            id: `p4-4`,
+            purpose: `請 e度 給 2 句祝福語句型`,
+            text: `e度，請給我 2 句適合放在結尾的祝福語句型，表達老松會永遠守護校園。`
+          }
+        ]
+      }
+    ];
+
+    let appState = {
+      activeFilter: `all`,
+      completedStages: [],
+      copiedPrompts: {},
+      totalCopies: 0,
+      customObservation: `樹皮粗粗黑黑的，松針細細尖尖的`,
+      customStanza: `第二節（五感變裝秀）`
+    };
+
+    let activeCopiedPromptId = null;
+    let copyHighlightTimer = null;
+    let toastTimer = null;
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence errors in preview environments
+        }
+      }
+    }
+
+    function renderStages() {
+      const container = document.getElementById(`stages-container`);
+      if (!container) return;
+
+      container.innerHTML = STAGES_DATA.map((stage) => {
+        const isDone = appState.completedStages.indexOf(stage.id) !== -1;
+        const isHidden = appState.activeFilter !== `all` && appState.activeFilter !== stage.id;
+        const roadmapHtml = stage.showRoadmap ? `
+          <div class="roadmap-strip" aria-label="4 個小節架構總覽">
+            <div class="roadmap-step">
+              <span class="roadmap-num">第 1 節</span>
+              <span class="roadmap-name">節奏出場</span>
+              <span class="roadmap-note">用短句律動召喚大家</span>
+            </div>
+            <div class="roadmap-step">
+              <span class="roadmap-num">第 2 節</span>
+              <span class="roadmap-name">疊字寫外形</span>
+              <span class="roadmap-note">化身松樹寫樹皮松針</span>
+            </div>
+            <div class="roadmap-step">
+              <span class="roadmap-num">第 3 節</span>
+              <span class="roadmap-name">守護超能力</span>
+              <span class="roadmap-note">擋風遮陽陪大家長大</span>
+            </div>
+            <div class="roadmap-step">
+              <span class="roadmap-num">第 4 節</span>
+              <span class="roadmap-name">首尾小誓言</span>
+              <span class="roadmap-note">重複節奏送上祝福約定</span>
+            </div>
+          </div>
+        ` : ``;
+
+        const promptsHtml = stage.prompts.map((prompt) => {
+          const isJustCopied = activeCopiedPromptId === prompt.id;
+          const copyCount = appState.copiedPrompts[prompt.id] || 0;
+          const countLabel = copyCount > 0 ? `已複製過 ${copyCount} 次` : `還沒問過這題`;
+
+          return `
+            <div class="prompt-card-wrap">
+              <button type="button" class="prompt-card${isJustCopied ? ` is-copied` : ``}" data-prompt-id="${prompt.id}" onclick="handlePromptCopy('${stage.id}', '${prompt.id}')">
+                <div class="prompt-card-top">
+                  <span class="prompt-purpose">
+                    <i data-lucide="message-circle-question" width="15" height="15" aria-hidden="true"></i>
+                    <span>${prompt.purpose}</span>
+                  </span>
+                </div>
+                <p class="prompt-text">${prompt.text}</p>
+                <div class="prompt-card-foot">
+                  <span class="copy-pill">
+                    <i data-lucide="${isJustCopied ? `check` : `copy`}" width="16" height="16" aria-hidden="true"></i>
+                    <span>${isJustCopied ? `已複製咒語！` : `點一下複製咒語`}</span>
+                  </span>
+                  <span class="copied-count-note">${countLabel}</span>
+                </div>
+              </button>
+            </div>
+          `;
+        }).join(``);
+
+        return `
+          <article class="stage-block${isHidden ? ` is-hidden` : ``}" id="${stage.id}">
+            <div class="stage-header">
+              <div class="stage-header-main">
+                <div class="stage-badges">
+                  <span class="stage-tag ${stage.badgeClass}">${stage.badge}</span>
+                  <span class="lesson-cue">
+                    <i data-lucide="music" width="14" height="14" aria-hidden="true"></i>
+                    <span>${stage.lessonCue}</span>
+                  </span>
+                </div>
+                <h2 class="stage-title">${stage.title}</h2>
+                <p class="stage-task">${stage.task}</p>
+              </div>
+              <button type="button" class="stage-done-btn${isDone ? ` is-done` : ``}" onclick="toggleStageDone('${stage.id}')">
+                <i data-lucide="${isDone ? `check-circle-2` : `circle`}" width="18" height="18" aria-hidden="true"></i>
+                <span>${isDone ? `已完成這關` : `標記完成`}</span>
+              </button>
+            </div>
+            ${roadmapHtml}
+            <div class="prompt-grid">
+              ${promptsHtml}
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      refreshIcons();
+    }
+
+    function updateProgressUI() {
+      const doneCount = appState.completedStages.length;
+      const totalStages = STAGES_DATA.length;
+      const pct = Math.round((doneCount / totalStages) * 100);
+
+      const statsEl = document.getElementById(`progress-stats`);
+      if (statsEl) {
+        statsEl.textContent = `已完成 ${doneCount} / ${totalStages} 關・複製 ${appState.totalCopies} 次咒語`;
+      }
+
+      const fillEl = document.getElementById(`progress-fill`);
+      if (fillEl) {
+        fillEl.style.width = `${pct}%`;
+      }
+
+      const barWrap = document.getElementById(`progress-bar-wrap`);
+      if (barWrap) {
+        barWrap.setAttribute(`aria-valuenow`, String(doneCount));
+      }
+
+      const hintEl = document.getElementById(`progress-hint`);
+      if (hintEl) {
+        if (doneCount === totalStages) {
+          hintEl.textContent = `太厲害了！你已經收集完所有關卡的寫作魔法，快把〈百松的奇幻旋律〉寫出來吧！`;
+        } else if (doneCount > 0) {
+          hintEl.textContent = `做得很棒！繼續收集下一關的提問靈感，記得加入你的真實觀察喔！`;
+        } else {
+          hintEl.textContent = `小提示：點選任何一張提問卡，就會自動幫你紀錄破關喔！`;
+        }
+      }
+
+      // Sync filter pill states
+      const pills = document.querySelectorAll(`#stage-filter-pills .filter-pill`);
+      pills.forEach((pill) => {
+        const stageId = pill.getAttribute(`data-stage`);
+        if (stageId === appState.activeFilter) {
+          pill.classList.add(`is-active`);
+        } else {
+          pill.classList.remove(`is-active`);
+        }
+        if (stageId && stageId !== `all` && appState.completedStages.indexOf(stageId) !== -1) {
+          pill.classList.add(`is-done`);
+        } else {
+          pill.classList.remove(`is-done`);
+        }
+      });
+    }
+
+    function showToast(message) {
+      const region = document.getElementById(`toast-region`);
+      const msgEl = document.getElementById(`toast-message`);
+      if (!region || !msgEl) return;
+
+      msgEl.textContent = message;
+      region.classList.add(`is-visible`);
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        region.classList.remove(`is-visible`);
+      }, 2600);
+    }
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          // Fall through to execCommand fallback
+        }
+      }
+      const tempArea = document.createElement(`textarea`);
+      tempArea.value = text;
+      tempArea.setAttribute(`readonly`, ``);
+      tempArea.style.position = `fixed`;
+      tempArea.style.left = `-9999px`;
+      tempArea.style.top = `0`;
+      document.body.appendChild(tempArea);
+      tempArea.focus();
+      tempArea.select();
+      tempArea.setSelectionRange(0, tempArea.value.length);
+      let ok = false;
+      try {
+        ok = document.execCommand(`copy`);
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(tempArea);
+      return ok;
+    }
+
+    function findPromptText(stageId, promptId) {
+      for (let i = 0; i < STAGES_DATA.length; i++) {
+        if (STAGES_DATA[i].id === stageId) {
+          const list = STAGES_DATA[i].prompts;
+          for (let j = 0; j < list.length; j++) {
+            if (list[j].id === promptId) return list[j].text;
+          }
+        }
+      }
+      return ``;
+    }
+
+    async function handlePromptCopy(stageId, promptId) {
+      const text = findPromptText(stageId, promptId);
+      if (!text) return;
+
+      const copied = await copyTextToClipboard(text);
+      activeCopiedPromptId = promptId;
+
+      if (appState.completedStages.indexOf(stageId) === -1) {
+        appState.completedStages.push(stageId);
+      }
+      appState.copiedPrompts[promptId] = (appState.copiedPrompts[promptId] || 0) + 1;
+      appState.totalCopies += 1;
+
+      renderStages();
+      updateProgressUI();
+
+      if (copyHighlightTimer) clearTimeout(copyHighlightTimer);
+      copyHighlightTimer = setTimeout(() => {
+        activeCopiedPromptId = null;
+        renderStages();
+      }, 1800);
+
+      if (copied) {
+        showToast(`已複製咒語！快貼給因材網 e度 吧！`);
+      } else {
+        showToast(`已選取咒語，如果沒有自動複製請按 Ctrl+C！`);
+      }
+
+      await persistState();
+    }
+
+    async function toggleStageDone(stageId) {
+      const idx = appState.completedStages.indexOf(stageId);
+      if (idx === -1) {
+        appState.completedStages.push(stageId);
+        showToast(`太棒了！這一關標記為完成！`);
+      } else {
+        appState.completedStages.splice(idx, 1);
+      }
+      renderStages();
+      updateProgressUI();
+      await persistState();
+    }
+
+    async function filterStage(stageId) {
+      appState.activeFilter = stageId;
+      renderStages();
+      updateProgressUI();
+      await persistState();
+    }
+
+    async function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" width="15" height="15" aria-hidden="true"></i><span>再點一次確定清除紀錄</span>`;
+        refreshIcons();
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="15" height="15" aria-hidden="true"></i><span>重新開始紀錄</span>`;
+            refreshIcons();
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="15" height="15" aria-hidden="true"></i><span>重新開始紀錄</span>`;
+      appState.completedStages = [];
+      appState.copiedPrompts = {};
+      appState.totalCopies = 0;
+      appState.activeFilter = `all`;
+      activeCopiedPromptId = null;
+
+      renderStages();
+      updateProgressUI();
+      refreshIcons();
+      showToast(`紀錄已經清空，準備好重新出發囉！`);
+      await persistState();
+    }
+
+    function buildCustomSpellText() {
+      const obsInput = document.getElementById(`obs-input`);
+      const stanzaSelect = document.getElementById(`obs-stanza-select`);
+      const rawObs = obsInput ? obsInput.value.trim() : ``;
+      const obs = rawObs || `樹皮粗粗黑黑的`;
+      const stanza = stanzaSelect ? stanzaSelect.value : `第二節（五感變裝秀）`;
+
+      return `e度，我在校園裡觀察到松樹「${obs}」。我想模仿第10課〈奇幻旋律〉寫進〈百松的奇幻旋律〉的${stanza}，請給我 2 個疊字句型或寫作提示，不要直接幫我寫完整首詩！`;
+    }
+
+    async function updateCustomSpell() {
+      const obsInput = document.getElementById(`obs-input`);
+      const stanzaSelect = document.getElementById(`obs-stanza-select`);
+      const previewEl = document.getElementById(`custom-spell-text`);
+
+      if (obsInput) appState.customObservation = obsInput.value;
+      if (stanzaSelect) appState.customStanza = stanzaSelect.value;
+      if (previewEl) previewEl.textContent = buildCustomSpellText();
+
+      await persistState();
+    }
+
+    async function pickObsChip(chipBtn, phrase) {
+      const obsInput = document.getElementById(`obs-input`);
+      if (!obsInput) return;
+
+      const current = obsInput.value.trim();
+      if (!current) {
+        obsInput.value = phrase;
+      } else if (current.indexOf(phrase) === -1) {
+        obsInput.value = `${current}，${phrase}`;
+      }
+
+      const chips = document.querySelectorAll(`#obs-chips .obs-chip`);
+      chips.forEach((c) => {
+        if (obsInput.value.indexOf(c.textContent.trim()) !== -1) {
+          c.classList.add(`is-selected`);
+        } else {
+          c.classList.remove(`is-selected`);
+        }
+      });
+
+      await updateCustomSpell();
+    }
+
+    async function copyCustomSpell(cardBtn) {
+      const text = buildCustomSpellText();
+      const copied = await copyTextToClipboard(text);
+
+      appState.totalCopies += 1;
+      updateProgressUI();
+
+      if (cardBtn) {
+        cardBtn.classList.add(`is-copied`);
+        const pill = document.getElementById(`custom-spell-pill`);
+        if (pill) {
+          pill.innerHTML = `<i data-lucide="check" width="16" height="16" aria-hidden="true"></i><span>已複製專屬咒語！</span>`;
+          refreshIcons();
+        }
+        setTimeout(() => {
+          cardBtn.classList.remove(`is-copied`);
+          if (pill) {
+            pill.innerHTML = `<i data-lucide="copy" width="16" height="16" aria-hidden="true"></i><span>點一下複製專屬咒語</span>`;
+            refreshIcons();
+          }
+        }, 1800);
+      }
+
+      showToast(copied ? `已複製你的五感觀察咒語！快貼給 e度 吧！` : `已選取咒語，請按 Ctrl+C 複製！`);
+      await persistState();
+    }
+
+    function toggleSamplePoem() {
+      const body = document.getElementById(`sample-body`);
+      const btn = document.getElementById(`sample-toggle-btn`);
+      const label = document.getElementById(`sample-toggle-label`);
+      if (!body || !btn || !label) return;
+
+      const willOpen = !body.classList.contains(`is-open`);
+      if (willOpen) {
+        body.classList.add(`is-open`);
+        btn.setAttribute(`aria-expanded`, `true`);
+        label.innerHTML = `<i data-lucide="chevron-up" width="18" height="18" aria-hidden="true"></i><span>收起範例</span>`;
+      } else {
+        body.classList.remove(`is-open`);
+        btn.setAttribute(`aria-expanded`, `false`);
+        label.innerHTML = `<i data-lucide="chevron-down" width="18" height="18" aria-hidden="true"></i><span>展開範例</span>`;
+      }
+      refreshIcons();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.activeFilter === `string`) appState.activeFilter = saved.activeFilter;
+            if (Array.isArray(saved.completedStages)) appState.completedStages = saved.completedStages;
+            if (saved.copiedPrompts && typeof saved.copiedPrompts === `object`) appState.copiedPrompts = saved.copiedPrompts;
+            if (typeof saved.totalCopies === `number`) appState.totalCopies = saved.totalCopies;
+            if (typeof saved.customObservation === `string`) appState.customObservation = saved.customObservation;
+            if (typeof saved.customStanza === `string`) appState.customStanza = saved.customStanza;
+          }
+        } catch (err) {
+          // Use defaults when state is unavailable
+        }
+      }
+
+      const obsInput = document.getElementById(`obs-input`);
+      if (obsInput) obsInput.value = appState.customObservation;
+
+      const stanzaSelect = document.getElementById(`obs-stanza-select`);
+      if (stanzaSelect) stanzaSelect.value = appState.customStanza;
+
+      const previewEl = document.getElementById(`custom-spell-text`);
+      if (previewEl) previewEl.textContent = buildCustomSpellText();
+
+      const chips = document.querySelectorAll(`#obs-chips .obs-chip`);
+      chips.forEach((c) => {
+        if (obsInput && obsInput.value.indexOf(c.textContent.trim()) !== -1) {
+          c.classList.add(`is-selected`);
+        }
+      });
+
+      renderStages();
+      updateProgressUI();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
